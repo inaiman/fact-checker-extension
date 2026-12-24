@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fact Checker</title>
+  <link rel="stylesheet" href="../stream.css">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="topbar">
+      <h1 class="brand" dir="ltr">Fact Checker</h1>
+      <a id="open-history" href="../history/index.html" target="_blank" rel="noopener noreferrer" data-aria="openHistory" data-i18n="history">History</a>
+      <a href="../settings/index.html" id="header-settings" target="_blank" rel="noopener noreferrer" data-i18n="settings">Settings</a>
+    </nav>
+    <div id="setup-panel" hidden>
+      <p id="setup-message" role="status" aria-atomic="true"></p>
+      <a id="setup-settings" href="../settings/index.html" target="_blank" rel="noopener noreferrer" data-i18n="openSettings">Open Settings</a>
+      <button id="retry-setup" type="button" hidden data-i18n="retry">Retry</button>
+    </div>
+    <p id="draft-warning" hidden data-i18n="warning">Copy your claim before opening Settings. Your draft may not be saved.</p>
+    <form id="claim-form">
+      <div id="selection-choice" role="group" aria-labelledby="selection-question" hidden>
+        <p id="selection-question" data-i18n="replaceQuestion">You have an unfinished draft. Replace it with the selected text?</p>
+        <button type="button" id="keep-draft" aria-describedby="selection-question" data-i18n="keepDraft">Keep draft</button>
+        <button type="button" id="replace-draft" aria-describedby="selection-question" data-i18n="replaceDraft">Replace draft</button>
+      </div>
+      <div class="claim-heading">
+        <label for="claim" data-i18n="claimShort">Claim</label>
+        <button type="button" id="discard-draft" hidden data-i18n="discard">Discard draft</button>
+      </div>
+      <div class="editor">
+        <textarea id="claim" name="claim" rows="3" aria-describedby="claim-hint provider-disclosure saving-disclosure"></textarea>
+        <span id="claim-hint" data-i18n="claimLabel">One claim in English, Hebrew or Russian</span>
+      </div>
+      <div id="draft-tools">
+        <span id="draft-status" role="status" aria-atomic="true"></span>
+        <button type="button" id="retry-draft" aria-describedby="draft-status" hidden data-i18n="retry">Retry</button>
+      </div>
+      <button type="button" id="restore-claim" hidden data-i18n="restore">Restore original wording</button>
+      <div id="claim-confirmation" hidden>
+        <label for="claim-language" data-i18n="which">Which language is your claim in?</label>
+        <select id="claim-language">
+          <option value="" data-i18n="choose">Choose a language</option>
+          <option value="en" data-i18n="en">English</option>
+          <option value="he" data-i18n="he">Hebrew</option>
+          <option value="ru" data-i18n="ru">Russian</option>
+        </select>
+      </div>
+      <div class="languages">
+        <div>
+          <label for="source-language" data-i18n="sourceShort">Source language</label>
+          <select id="source-language" aria-describedby="language-scope">
+            <option id="match-claim" value="match" data-i18n="match">Match claim</option>
+            <option value="en" data-i18n="en">English</option>
+            <option value="he" data-i18n="he">Hebrew</option>
+            <option value="ru" data-i18n="ru">Russian</option>
+          </select>
+        </div>
+        <div>
+          <label for="response-language" data-i18n="response">Response language</label>
+          <select id="response-language" aria-describedby="language-scope">
+            <option value="en" data-i18n="en">English</option>
+            <option value="he" data-i18n="he">Hebrew</option>
+            <option value="ru" data-i18n="ru">Russian</option>
+          </select>
+        </div>
+      </div>
+      <p id="language-scope" data-i18n="scope">Choices stay with unfinished session drafts. Saved matches keep their original language.</p>
+      <p id="provider-disclosure" data-i18n="disclose">Checking sends your draft to your configured provider, even when saving is paused. Exa limits can trigger a retry with Linkup even when automatic fallback is off.</p>
+      <p id="saving-disclosure" role="status" aria-atomic="true" data-i18n="reading">Checking history settings…</p>
+      <button id="submit-check" type="submit" aria-describedby="provider-disclosure saving-disclosure" aria-disabled="true" data-i18n="check">Check claim</button>
+    </form>
+    <p id="status" role="status" aria-atomic="true"></p>
+    <a id="recovery-settings" href="../settings/index.html" target="_blank" rel="noopener noreferrer" hidden data-i18n="openSettings">Open Settings</a>
+    <button id="fallback-check" type="button" aria-describedby="provider-disclosure saving-disclosure" hidden data-i18n="tryAnother">Try another provider</button>
+    <section id="result" aria-labelledby="verdict" hidden>
+      <h2 id="verdict"></h2>
+      <p id="checked-claim"></p>
+      <p id="explanation"></p>
+      <div id="sources" hidden>
+        <h3 data-i18n="sources">Sources</h3>
+        <ol id="citations"></ol>
+      </div>
+    </section>
+    <p id="save-feedback" role="status" aria-atomic="true"></p>
+  </main>
+</body>
+</html>

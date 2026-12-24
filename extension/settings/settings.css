@@ -1,0 +1,138 @@
+main { max-width: 560px; }
+.tabs, .actions, .profile-heading, .profile-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.tabs, .profile-row {
+  border-bottom: 1px solid var(--line);
+  padding-block: 15px;
+}
+.tabs { margin-bottom: 20px; }
+.tabs label { position: relative; cursor: pointer; }
+.tabs input { position: absolute; opacity: 0; }
+.tabs span {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+}
+.tabs input:checked + span {
+  background: var(--tint);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tabs input:focus-visible + span { outline: 2px solid var(--accent); }
+main:has(#language-tab:checked) #providers,
+main:not(:has(#language-tab:checked)) #interface { display: none; }
+
+#interface, fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-inline-size: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+legend { padding: 0; margin-bottom: 10px; }
+label, summary { font-weight: 600; }
+summary { cursor: pointer; margin-block: 16px; }
+#privacy {
+  margin-block: -4px 18px;
+  padding-inline: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+#privacy summary { color: var(--accent); margin: 0; padding-block: 9px; }
+#privacy[open] { padding-block-end: 16px; }
+#privacy[open] summary { border-block-end: 1px solid var(--line); }
+#privacy h2 { margin-block: 14px 4px; font-size: 1rem; }
+#privacy p { color: var(--ink); line-height: 1.55; }
+#advanced[open]:has(.profile-row) summary { display: none; }
+#toggle-add::before { content: "+ "; }
+#toggle-add[aria-expanded="true"]::before { content: "− "; }
+.profile-heading { justify-content: space-between; }
+.profile-row { overflow-wrap: anywhere; }
+.initial {
+  background: var(--tint);
+  border-radius: 7px;
+  color: var(--accent);
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 40px;
+  width: 40px;
+}
+.profile-row div { flex: 1 1 145px; min-width: 0; }
+small { display: block; color: var(--muted); font-size: 13px; }
+.profile-row button, .active { padding: 6px 0; background: transparent; font-size: 13px; font-weight: 600; }
+.active { color: var(--accent); }
+.active::before { content: "●  "; }
+.profile-row button:last-child { color: var(--ink); }
+.profile-row button[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 4px; }
+#add-profile, #manage-profile {
+  margin-top: 14px;
+  padding: 16px;
+  background: var(--surface);
+  border-radius: 8px;
+}
+#automatic-fallback { margin-top: 22px; }
+#fallback-controls { position: relative; gap: 15px; }
+#fallback-controls legend { padding-inline-end: 54px; }
+#fallback-controls label:has(input) {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: calc(100% + 10px);
+}
+#fallback-controls label span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#fallback-enabled {
+  display: block;
+  appearance: none;
+  cursor: pointer;
+  width: 40px;
+  height: 23px;
+  border-radius: 20px;
+  background: #728894;
+  padding: 3px;
+  margin: 0;
+  border: 0;
+}
+#fallback-enabled::before {
+  content: "";
+  display: block;
+  width: 17px;
+  height: 17px;
+  background: white;
+  border-radius: 50%;
+}
+#fallback-enabled:checked { background: var(--accent); }
+#fallback-enabled:checked::before { margin-inline-start: auto; }
+@media (forced-colors: active) {
+  #fallback-enabled { appearance: auto; }
+  .tabs input:checked + span { border: 2px solid; }
+}
+#fallback-controls button { justify-self: end; }
+#delete-key { color: var(--danger); background: white; }
+input[type=password] { direction: ltr; }
+p, ol { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+ol { margin: 0; padding-inline-start: 1.4em; }
+#profile-guidance, #status:not(:empty) { margin-block: 12px; }
+#costs, #profile-guidance, #status:not(:empty), #fallback-description {
+  background: var(--tint);
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 12px;
+}

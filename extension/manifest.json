@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Fact Checker",
+  "version": "0.2.0",
+  "description": "Check claims in English, Hebrew or Russian with your own provider account and review the cited evidence.",
+  "icons": {
+    "16": "icons/check-16.png",
+    "32": "icons/check-32.png",
+    "48": "icons/check-48.png",
+    "128": "icons/check-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/check-16.png",
+      "24": "icons/check-24.png",
+      "32": "icons/check-32.png"
+    },
+    "default_popup": "popup/index.html"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "options_page": "settings/index.html",
+  "permissions": ["storage", "contextMenus"],
+  "host_permissions": ["https://api.exa.ai/*", "https://api.linkup.so/*"]
+}

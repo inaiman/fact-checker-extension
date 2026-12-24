@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first fact check · Fact Checker</title>
+<style>
+* { box-sizing: border-box }
+body { margin: auto; padding: 0 clamp(1rem, 5vw, 3rem) 3rem; max-width: 51rem;
+  font: 1.05rem/1.6 system-ui, sans-serif; color: #132e3a; overflow-wrap: anywhere }
+header, nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center }
+header { padding-block: 1rem; border-bottom: 1px solid #bdcfd5 }
+header bdi { font-size: 1.2rem; font-weight: 750; margin-inline-end: auto }
+a { color: #006879; text-underline-offset: .2em }
+a:focus-visible { outline: 3px solid #006879; outline-offset: 3px }
+h1, h2 { line-height: 1.22; text-wrap: balance }
+h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); margin: 1em 0 .4em }
+h2 { font-size: 1.45rem; margin: 0 0 .6em }
+nav, aside { padding: 1rem; background: #e5f6f7; border-radius: .6rem }
+nav { margin-block: 1.5rem }
+section { border-block-start: 1px solid #d7e4e9; padding-block: 1.4rem .7rem }
+ol, ul { padding-inline-start: 1.5em }
+li { margin-block: .55em }
+li::marker { color: #006879; font-weight: bold }
+aside { border-inline-start: 4px solid #006879 }
+@media print { nav, footer { display: none } h2 { break-after: avoid } li { break-inside: avoid } }
+</style>
+</head>
+<body id="top">
+<header><bdi dir="ltr">Fact Checker</bdi><a href="START.html">All languages</a><a href="privacy-en.html">Privacy and data</a></header>
+<main>
+<h1>Your first fact check</h1>
+<p>You need current desktop Google Chrome, permission to use Developer mode and an account with Exa or Linkup. Windows is the primary test environment. Other desktop systems and older Chrome versions have not been verified to the same extent. No developer tools are needed.</p>
+<nav aria-label="In this guide">
+<a href="#install">Install</a>
+<a href="#provider">Connect</a>
+<a href="#check">Check</a>
+<a href="#draft">Drafts</a>
+<a href="#history">History</a>
+<a href="#recovery">Troubleshoot</a>
+<a href="#update">Update</a>
+</nav>
+<section id="install">
+<h2>Install once, in a permanent folder</h2>
+<ol>
+<li>Use only files from a source you trust. Extract the whole archive if supplied. Keep the guides together and put the dedicated <bdi dir="ltr">extension</bdi> folder somewhere permanent. Keep personal files out of it.</li>
+<li>Enter <bdi dir="ltr">chrome://extensions</bdi> in Chrome’s address bar. Enable <strong>Developer mode</strong>, choose <strong>Load unpacked</strong> and select the folder directly containing <bdi dir="ltr">manifest.json</bdi>. If your organization blocks this, contact its administrator.</li>
+<li>In Chrome’s Extensions menu, pin <strong>Fact Checker</strong>. Select its teal document with a check mark, then <strong>Settings</strong>.</li>
+<li>The interface starts in English. Under <strong>Interface language</strong>, choose English, <bdi lang="he">עברית</bdi> or <bdi lang="ru">Русский</bdi>. Settings changes immediately after saving. Reopen other views. Return to <strong>Providers</strong>.</li>
+</ol>
+</section>
+<section id="provider">
+<h2>Connect one provider</h2>
+<ol>
+<li>Choose Exa (default) or Linkup. Follow the account link to register or sign in. Use the key link for Exa or the dashboard for Linkup. Copy your own API key and paste it in the masked field.</li>
+<li>Review pricing, available credits, paid billing and any automatic recharge settings. Free usage may be available. One check can make several requests and incur charges.</li>
+<li>Select <strong>Save and activate</strong>. The profile and key stay in this Chrome profile. Your key authenticates requests. Saving alone does not test access. Never share a key or put one in a claim.</li>
+</ol>
+</section>
+<section id="check">
+<h2>Check one factual statement</h2>
+<p>Reopen the toolbar popup. Try “Mars has two moons.” Use English, Hebrew or Russian. Confirm the detected claim language if asked. Source language defaults to matching the claim and is a preference, not a guarantee. Response language defaults to English, independently of the interface.</p>
+<p>Select <strong>Check claim</strong> to send the wording for assessment and, when needed, evidence. Avoid sensitive text. If the wording changes, review it, edit or choose <strong>Restore original wording</strong>, then submit again. Unsupported input gets guidance without a verdict.</p>
+<p><strong>Supported</strong> means evidence backs the claim. <strong>Contradicted</strong> means it weighs against it. <strong>Inconclusive</strong> means evidence is insufficient or conflicting. Read the explanation. Source links open external sites and may stop working.</p>
+</section>
+<section id="draft">
+<h2>Use a selection or return to a draft</h2>
+<p>Select up to 2,000 characters on a regular web page outside editable fields. Right-click and choose <strong>Check with Fact Checker</strong>. PDF support varies. Import makes no provider request. For a different draft choose <strong>Keep draft</strong> or <strong>Replace draft</strong>.</p>
+<p>One unfinished draft per browsing context can return during the browser session. Use <strong>Discard draft</strong> to clear it. Copy important wording before closing a pending check. A later failure may lose it, and failed removal may leave an older draft.</p>
+</section>
+<section id="history">
+<h2>Review or repeat a check</h2>
+<p><strong>History</strong> saves results locally by default. Expand an entry. A repeat can still use assessment credits and show a saved match with its original language. For fresh evidence choose <strong>Recheck</strong>, review and select <strong>Check again</strong>. This can cost credits and saves a separate entry when saving succeeds.</p>
+<p><strong>Pause saving</strong> stops new saves, not provider processing, drafts or reuse. <strong>Resume saving</strong> affects future results. At capacity delete unwanted entries to make room. Deleting or clearing History cannot retract submissions. If allowed in private windows, drafts are separate but profiles, preferences and History are shared. Private checks can appear in ordinary History.</p>
+</section>
+<section id="recovery">
+<h2>If a check fails</h2>
+<ul>
+<li><strong>Missing or rejected key</strong> — Open Settings, then Providers. Choose <strong>Manage</strong> beside the profile, confirm its name and use <strong>Save key</strong>, <strong>Replace key</strong> or <strong>Delete key</strong>. Check account permissions. Active means selected, even if the key is missing.</li>
+<li><strong>Switch accounts</strong> — Use <strong>Add profile</strong>, save a key and choose <strong>Make active</strong>. Managing a key alone does not switch profiles.</li>
+<li><strong>Limit or failed fallback</strong> — Check balances and limits and review your profiles in Settings before retrying. Fallback normally requires your action. Enabling automatic fallback can send the claim to a second provider once on an eligible failure. Even with it off, an Exa quota or rate limit can send the claim to configured Linkup once per affected operation. Without usable Linkup access you may see a fallback error.</li>
+<li><strong>Offline or timeout</strong> — Check the connection. Return to the popup, verify the wording and deliberately retry when ready.</li>
+</ul>
+</section>
+<section id="update">
+<h2>Update without losing your setup</h2>
+<aside>Finish checks and copy unfinished wording first. Reload clears session drafts, including private ones. Removing or reinstalling Fact Checker can erase keys, preferences and History. Moving it or changing Chrome profiles can break access. There is no built-in backup or migration.</aside>
+<ol>
+<li>Extract the trusted new release separately. In the same Chrome profile, open <bdi dir="ltr">chrome://extensions</bdi>. Note the Fact Checker ID and version in Developer mode. Check that the new <a href="START.html"><bdi dir="ltr">START.html</bdi></a> shows a higher version.</li>
+<li>Find the original dedicated extension folder. If unsure or it contains personal files, stop. Set the old folder aside intact.</li>
+<li>Put the complete new extension folder at the exact original path and name. Do not merge or nest folders. This keeps obsolete files out. Keep the new guides together outside that folder.</li>
+<li>Choose <strong>Reload</strong> on the existing entry. Do not remove or reinstall. Check that the ID is unchanged and the version matches the new release. Verify profiles, saved key status, active provider, fallback settings, interface language, History and saving preference.</li>
+<li>If reload fails, check the path and that <bdi dir="ltr">manifest.json</bdi> sits directly inside the folder before retrying. If the ID changed or data is missing, stop. Old program files cannot recover erased browser data.</li>
+</ol>
+</section>
+</main>
+<footer><a href="#top">Back to top</a></footer>
+</body>
+</html>

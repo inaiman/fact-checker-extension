@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="settingsTitle">Fact Checker Settings</title>
+  <link rel="stylesheet" href="../stream.css">
+  <link rel="stylesheet" href="settings.css">
+  <script type="module" src="settings.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="topbar">
+      <span class="brand" dir="ltr">Fact Checker</span>
+      <a id="open-history" href="../history/index.html" data-i18n="history">History</a>
+      <a href="../settings/index.html" aria-current="page" data-i18n="settings">Settings</a>
+    </nav>
+    <h1 data-i18n="settings">Settings</h1>
+    <div class="tabs">
+      <label><input type="radio" name="view" checked aria-controls="providers"><span data-i18n="providers">Providers</span></label>
+      <label><input type="radio" name="view" id="language-tab" aria-controls="interface"><span data-i18n="interfaceLanguage">Interface language</span></label>
+    </div>
+    <details id="privacy">
+      <summary data-i18n="privacyTitle">Privacy and data</summary>
+      <h2 data-i18n="privacyStorageHeading">On this device</h2>
+      <p data-i18n="privacyStorage">Chrome storage keeps your provider profiles, API keys, fallback settings, interface language and History in this browser profile. In Settings, choose Manage to replace or delete a key. Saving a key does not verify access.</p>
+      <h2 data-i18n="privacyDraftsHeading">Selected text and drafts</h2>
+      <p data-i18n="privacyDrafts">The right-click menu imports only the text you select. Importing or editing sends nothing to a provider. One unfinished draft and its language choices can return during this session. Discard it in the popup. Reloading the extension or restarting Chrome clears session drafts.</p>
+      <h2 data-i18n="privacyPrivateHeading">Private windows</h2>
+      <p data-i18n="privacyPrivate">If allowed in private windows, Fact Checker keeps private and ordinary drafts separate. Profiles, preferences and History are shared. A private check can appear in ordinary History. Pause saving before checking if you do not want a new entry.</p>
+      <h2 data-i18n="privacyChecksHeading">When you check</h2>
+      <p data-i18n="privacyChecks">Fact Checker needs access to Exa and Linkup to send your claim and checking instructions to the provider handling each request. Your key authenticates it. Assessment can use credits even for unsupported text or a saved match. Looking up evidence can add a request. Charges and data handling depend on each provider’s terms and your account.</p>
+      <h2 data-i18n="privacyFallbackHeading">When another provider may receive your claim</h2>
+      <p data-i18n="privacyFallback">Normally you choose whether to try another provider. With automatic fallback on, an eligible failure can send the claim to the chosen alternative once. Even when off, an Exa quota or rate limit can send it to configured Linkup once per affected operation.</p>
+      <h2 data-i18n="privacyHistoryHeading">History and deletion</h2>
+      <p data-i18n="privacyHistory">Saving is on by default. Claims and results stay until deleted or local data is lost. If storage fills, new saves stop and you get a warning. Pausing stops new saves, but checks, drafts and reuse of saved matches continue. Delete entries or clear History to remove local records. This cannot retract earlier submissions.</p>
+      <h2 data-i18n="privacyLinksHeading">Opening sources</h2>
+      <p data-i18n="privacyLinks">A citation opens an external site when you select it. Fact Checker does not automatically visit the links.</p>
+    </details>
+    <section id="interface">
+      <label for="interface-language" data-i18n="interfaceLanguage">Interface language</label>
+      <select id="interface-language" dir="ltr" disabled>
+        <option lang="en" value="en">English</option>
+        <option lang="he" value="he">עברית</option>
+        <option lang="ru" value="ru">Русский</option>
+      </select>
+      <p id="interface-status" role="status" aria-atomic="true"></p>
+      <button id="interface-retry" type="button" hidden data-i18n="retry">Retry</button>
+    </section>
+    <section id="providers">
+      <p id="profile-guidance" hidden></p>
+      <form id="first-profile" autocomplete="off" hidden>
+        <fieldset id="first-controls" disabled>
+          <legend data-i18n="connect">Connect a provider</legend>
+          <p data-i18n="intro">A provider searches for evidence about your claim. You only need one. A profile saves your choice and key in this Chrome profile.</p>
+          <label for="first-provider" data-i18n="provider">Provider</label>
+          <select id="first-provider">
+            <option value="exa">Exa</option>
+            <option value="linkup">Linkup</option>
+          </select>
+          <ol>
+            <li><a id="account-link" target="_blank" rel="noopener noreferrer"></a> <span data-i18n="signIn">or sign in.</span></li>
+            <li><a id="key-link" target="_blank" rel="noopener noreferrer"></a> <span data-i18n="copyKey">and copy your API key.</span></li>
+            <li data-i18n="paste">Paste the key below. Keep it private.</li>
+          </ol>
+          <label for="first-key" id="first-label" data-i18n="api">API key</label>
+          <input id="first-key" type="password" required autocomplete="off" spellcheck="false" aria-describedby="key-help costs">
+          <p id="key-help" data-i18n="help">Your API key is a private code that lets Fact Checker use your account. It’s saved locally and used to authenticate requests when you check a claim.</p>
+          <p id="costs"><span data-i18n="costs">Free credits may be available. One check can use several requests. Charges depend on your account. Review your balance, billing and any automatic recharge settings before checking.</span> <a id="price-link" target="_blank" rel="noopener noreferrer"></a></p>
+          <button type="submit" data-i18n="activate">Save and activate</button>
+        </fieldset>
+      </form>
+      <p id="status" tabindex="-1" role="status" aria-atomic="true"></p>
+      <details id="advanced" hidden>
+        <summary data-i18n="advanced">Advanced profile settings</summary>
+        <div class="profile-heading">
+          <h2 data-i18n="profileList">Provider profiles</h2>
+          <button id="toggle-add" type="button" aria-expanded="false" aria-controls="add-profile" data-i18n="addProfile">Add profile</button>
+        </div>
+        <div id="profile-list"></div>
+        <form hidden id="add-profile" autocomplete="off">
+          <fieldset id="add-controls" disabled>
+            <legend data-i18n="addProvider">Add a provider profile</legend>
+            <label for="profile-name" data-i18n="profileName">Profile name</label>
+            <input id="profile-name" dir="auto" type="text" required>
+            <label for="profile-provider" data-i18n="provider">Provider</label>
+            <select id="profile-provider">
+              <option value="exa">Exa</option>
+              <option value="linkup">Linkup</option>
+            </select>
+            <button type="submit" data-i18n="addProfile">Add profile</button>
+          </fieldset>
+        </form>
+        <form hidden id="manage-profile" autocomplete="off">
+          <fieldset id="manage-controls" disabled>
+            <legend data-i18n="manage">Manage profiles</legend>
+            <label for="profiles" data-i18n="profile">Profile</label>
+            <select id="profiles"></select>
+            <p id="active-profile"></p>
+            <button id="activate-profile" type="button" data-i18n="useProfile">Use for claim checks</button>
+            <label id="api-key-label" for="api-key" data-i18n="genericKey">Provider API key</label>
+            <input id="api-key" type="password" autocomplete="off" spellcheck="false"
+                   aria-describedby="key-status">
+            <p id="key-status"></p>
+            <div class="actions">
+              <button id="save-key" type="submit" data-i18n="saveKey">Save key</button>
+              <button id="delete-key" type="button" data-i18n="deleteKey">Delete key</button>
+            </div>
+          </fieldset>
+        </form>
+        <form id="automatic-fallback">
+          <fieldset id="fallback-controls" disabled aria-describedby="fallback-description">
+            <legend data-i18n="auto">Automatic fallback</legend>
+            <p id="fallback-description" data-i18n="autoHelp">When enabled, an eligible failure can send your claim to the chosen second provider. If Exa reaches a quota or rate limit, configured Linkup may receive your claim once per affected operation even when automatic fallback is off.</p>
+            <label><input id="fallback-enabled" type="checkbox"> <span data-i18n="enableAuto">Enable automatic fallback</span></label>
+            <label for="fallback-provider" data-i18n="altProfile">Alternative provider profile</label>
+            <select id="fallback-provider"></select>
+            <button type="submit" data-i18n="saveFallback">Save fallback settings</button>
+          </fieldset>
+        </form>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

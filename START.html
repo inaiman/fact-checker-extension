@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English · עברית · Русский · Fact Checker</title>
+<style>
+* { box-sizing: border-box }
+body { max-width: 49rem; margin: auto; padding: 0 clamp(1rem, 5vw, 3rem) 3rem;
+  font: 1.05rem/1.6 system-ui, sans-serif; color: #132e3a; overflow-wrap: anywhere }
+header, nav { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.25rem }
+header { padding-block: 1rem; border-bottom: 1px solid #bdcfd5 }
+header bdi { margin-inline-end: auto; font-weight: 750; font-size: 1.2rem }
+a { color: #006879; text-underline-offset: .2em }
+a:focus-visible { outline: 3px solid #006879; outline-offset: 3px }
+h1, h2 { line-height: 1.25; text-wrap: balance }
+h1 { margin-block: 1em; font-size: clamp(1.9rem, 6vw, 2.6rem) }
+.start { display: flex; flex-wrap: wrap; gap: 0 1em; font-size: 1.6rem }
+h2 { font-size: 1.35rem; margin: 1.4em 0 .4em; break-after: avoid }
+p { margin: 0 }
+section { border-inline-start: 4px solid #006879; padding: 1rem 1.25rem;
+  margin-block: 1rem; background: #edf8f9; border-radius: .5rem }
+section h2 { margin-top: 0 }
+</style>
+</head>
+<body>
+<main>
+<header><bdi dir="ltr">Fact Checker</bdi><span>v0.2.0</span></header>
+<h1 class="start"><span>Start here</span> <bdi lang="he">מתחילים כאן</bdi> <bdi lang="ru">Начните здесь</bdi></h1>
+<section lang="en" dir="ltr">
+  <h2>English</h2>
+  <nav><a href="guide-en.html">User guide</a><a href="privacy-en.html">Privacy and data</a></nav>
+</section>
+<section lang="he" dir="rtl">
+  <h2>עברית</h2>
+  <nav><a href="guide-he.html">מדריך למשתמש</a><a href="privacy-he.html">פרטיות ונתונים</a></nav>
+</section>
+<section lang="ru" dir="ltr">
+  <h2>Русский</h2>
+  <nav><a href="guide-ru.html">Руководство пользователя</a><a href="privacy-ru.html">Конфиденциальность и данные</a></nav>
+</section>
+</main>
+</body>
+</html>

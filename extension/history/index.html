@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="historyTitle">History – Fact Checker</title>
+  <link rel="stylesheet" href="../stream.css">
+  <link rel="stylesheet" href="history.css">
+  <script type="module" src="history.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="topbar">
+      <span class="brand" dir="ltr">Fact Checker</span>
+      <a id="open-history" href="../history/index.html" aria-current="page" data-i18n="history">History</a>
+      <a href="../settings/index.html" data-i18n="settings">Settings</a>
+    </nav>
+    <header>
+      <h1 tabindex="-1" data-i18n="history">History</h1>
+      <button type="button" id="clear-all" aria-haspopup="dialog" hidden data-i18n="clear">Clear all history</button>
+    </header>
+    <p data-i18n="retention">Checks stay in this Chrome profile until you remove them or local extension data is lost.</p>
+    <section class="saving" aria-label="History saving" data-aria="historySaving">
+      <p id="saving-status" role="status" aria-atomic="true" data-i18n="loadingSaving">Checking saving preference…</p>
+      <button id="saving-action" type="button" aria-describedby="saving-status" aria-disabled="true" data-i18n="checking">Checking…</button>
+    </section>
+    <p id="status" role="status" aria-atomic="true" data-i18n="loadingHistory">Loading history…</p>
+    <button type="button" id="retry" hidden data-i18n="retry">Retry</button>
+    <section id="recheck-review" class="recheck-review" aria-labelledby="recheck-title" hidden>
+      <div class="recheck-heading">
+        <div>
+          <p class="eyebrow" data-i18n="freshEvidence">Fresh evidence</p>
+          <h2 id="recheck-title" data-i18n="reviewAgain">Review claim before checking again</h2>
+        </div>
+        <button type="button" id="cancel-recheck" class="secondary" data-i18n="back">Return to History</button>
+      </div>
+      <p id="recheck-origin"></p>
+      <label for="recheck-claim" data-i18n="claimLabel">One claim in English, Hebrew or Russian</label>
+      <textarea id="recheck-claim" rows="5" aria-describedby="recheck-context recheck-freshness recheck-status"></textarea>
+      <button type="button" id="restore-claim" hidden data-i18n="restore">Restore original wording</button>
+      <div id="claim-confirmation" hidden>
+        <label for="claim-language" data-i18n="which">Which language is your claim in?</label>
+        <select id="claim-language">
+          <option value="" data-i18n="choose">Choose a language</option>
+          <option value="en" data-i18n="en">English</option>
+          <option value="he" data-i18n="he">Hebrew</option>
+          <option value="ru" data-i18n="ru">Russian</option>
+        </select>
+      </div>
+      <div id="recheck-context" class="recheck-context"></div>
+      <p id="recheck-freshness" data-i18n="freshness">Checking again requests fresh evidence and keeps the saved result as a separate History entry.</p>
+      <label for="source-language" data-i18n="preferred">Preferred source language</label>
+      <select id="source-language" aria-describedby="language-scope">
+        <option id="match-claim" value="match" data-i18n="match">Match claim</option>
+        <option value="en" data-i18n="en">English</option>
+        <option value="he" data-i18n="he">Hebrew</option>
+        <option value="ru" data-i18n="ru">Russian</option>
+      </select>
+      <label for="response-language" data-i18n="response">Response language</label>
+      <select id="response-language" aria-describedby="language-scope">
+        <option value="en" data-i18n="defaultEn">English (default)</option>
+        <option value="he" data-i18n="he">Hebrew</option>
+        <option value="ru" data-i18n="ru">Russian</option>
+      </select>
+      <p id="language-scope" data-i18n="recheckScope">For this recheck only. A fresh check may use provider credits.</p>
+      <div class="recheck-actions">
+        <button type="button" id="check-again" data-i18n="again">Check again</button>
+        <button type="button" id="recheck-fallback" hidden data-i18n="tryFallback">Try fallback provider</button>
+        <button type="button" id="cancel-recheck-bottom" class="secondary" data-i18n="cancel">Cancel</button>
+      </div>
+      <p id="recheck-status" role="status" aria-atomic="true"></p>
+      <section id="fresh-result" class="fresh-result" aria-labelledby="fresh-result-title" hidden>
+        <h2 id="fresh-result-title" tabindex="-1" aria-describedby="fresh-save-status" data-i18n="freshResult">Fresh result</h2>
+        <p id="fresh-claim"></p>
+        <time id="fresh-date"></time>
+        <p id="fresh-verdict"></p>
+        <p id="fresh-explanation"></p>
+        <div id="fresh-sources"></div>
+        <p id="fresh-save-status" role="status" aria-atomic="true"></p>
+      </section>
+    </section>
+    <div class="columns" aria-hidden="true">
+      <span data-i18n="dateColumn">Date &amp; time</span>
+      <span data-i18n="claimShort">Claim</span>
+      <span data-i18n="verdictColumn">Verdict</span>
+    </div>
+    <ol aria-label="Saved checks" data-aria="savedChecks" aria-busy="true" hidden></ol>
+    <template id="saved-details">
+      <section>
+        <h3 tabindex="-1" data-i18n="savedExplanation">Saved explanation</h3>
+        <p></p>
+        <h3 data-i18n="sources">Sources</h3>
+        <div></div>
+      </section>
+    </template>
+  </main>
+  <dialog id="delete-entry" aria-labelledby="delete-title"
+          aria-describedby="delete-target delete-date delete-warning">
+    <h2 id="delete-title" data-i18n="deleteQuestion">Delete this check?</h2>
+    <!-- Before showModal(), set the full claim and local completion time.
+         For an unreadable check, use its numbered label and clear the time. -->
+    <p id="delete-target" tabindex="0"></p>
+    <time id="delete-date"></time>
+    <p id="delete-warning" data-i18n="deleteWarning">This permanently removes the entry from this Chrome profile. You can’t undo this or retract earlier submissions to your provider.</p>
+    <form method="dialog">
+      <button type="submit" value="cancel" autofocus data-i18n="cancel">Cancel</button>
+      <button type="submit" value="delete" data-i18n="deleteEntry">Delete entry</button>
+    </form>
+  </dialog>
+  <dialog id="clear-history" aria-labelledby="clear-title" aria-describedby="clear-scope clear-warning">
+    <h2 id="clear-title" data-i18n="clearQuestion">Clear all history?</h2>
+    <p id="clear-scope" data-i18n="clearScope">This permanently removes all checks saved in this Chrome profile up to the moment you confirm, including unreadable entries.</p>
+    <p id="clear-warning" data-i18n="clearWarning">You can’t undo this or retract earlier submissions to your provider.</p>
+    <form method="dialog">
+      <button type="submit" value="cancel" autofocus data-i18n="cancel">Cancel</button>
+      <button type="submit" value="clear" data-i18n="clear">Clear all history</button>
+    </form>
+  </dialog>
+  <dialog id="origin-removed" aria-labelledby="origin-removed-title" aria-describedby="origin-removed-copy">
+    <h2 id="origin-removed-title" data-i18n="removedTitle">Saved result no longer available</h2>
+    <p id="origin-removed-copy" data-i18n="removedBody">The result that opened this review was removed. You can discard this draft, or explicitly continue with the visible wording as a fresh check.</p>
+    <form method="dialog">
+      <button type="submit" value="discard" autofocus data-i18n="discard">Discard draft</button>
+      <button type="submit" value="continue" data-i18n="continueVisible">Continue with visible wording</button>
+    </form>
+  </dialog>
+</body>
+</html>
