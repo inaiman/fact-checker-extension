@@ -62,6 +62,16 @@ To update, preserve the extension folder path and reload the existing entry. Cop
 
 The [engineering walkthrough](ENGINEERING.md) follows one claim through a Manifest V3 service worker, two provider adapters and local History. The tests blocked unmocked `fetch` calls. All **45 distribution files** matched the reviewed SHA-256 fingerprints.
 
+## Feedback
+
+How did Fact Checker work for you? [Report a bug, share feedback or suggest an improvement](https://github.com/inaiman/fact-checker-extension/issues/new/choose) in English, Hebrew or Russian.
+
+I’d especially like to hear how easy it was to check highlighted text, whether the explanation made sense in your chosen language and how useful you found the sources.
+
+**Issues are public.** Leave out API keys, personal details and sensitive claims. For security vulnerabilities, use **Security → Report a vulnerability** if available. Please keep vulnerability details out of public issues.
+
+I welcome feedback, though I can’t promise a personal reply or future updates.
+
 ## Project status
 
 Version 0.2.0 is the final planned release. Ongoing support and maintenance are outside the scope of this release.
